@@ -18,8 +18,10 @@ LINE = (
 def main():
     assert 1 <= len(LINE) <= 200, len(LINE)
     assert "\n" not in LINE
-    # Exactly one sentence: a single full stop, at the very end.
+    # Exactly one sentence: a single full stop, at the very end,
+    # and no other sentence-ending punctuation anywhere.
     assert LINE.endswith(".") and LINE.count(".") == 1
+    assert "!" not in LINE and "?" not in LINE
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
